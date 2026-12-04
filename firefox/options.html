@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Core Params</title>
+<style>
+  :root { --bg:#fff; --fg:#1d1d1f; --muted:#6b6b70; --line:#e3e3e6; --accent:linear-gradient(90deg, indianred, tomato, orange, gold); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1e1e20; --fg:#ececee; --muted:#9a9aa0; --line:#3a3a3e; --accent:linear-gradient(90deg, indianred, tomato, orange, gold); }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; width:320px; background:var(--bg); color:var(--fg);
+         font:14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display:flex; align-items:baseline; gap:8px; padding:10px 16px; background:var(--accent);
+           color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.3); }
+  header h1 { font-size:16px; margin:0; }
+  header #ver { font-size:12px; opacity:.9; }
+  header #status { margin-left:auto; font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden;
+           text-overflow:ellipsis; max-width:170px; transition:opacity .2s; }
+  header #status:empty { opacity:0; }
+  main { padding:2px 16px 12px; }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:6px 0;
+         border-bottom:1px solid var(--line); gap:10px; }
+  .row.main { font-weight:600; }
+  code { font-size:13px; }
+  select, input[type=text], textarea { font:inherit; color:var(--fg); background:var(--bg);
+         border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+  textarea, input[type=text] { width:100%; }
+  textarea { height:56px; resize:vertical; }
+  .block { padding:7px 0; border-bottom:1px solid var(--line); }
+  .block label { display:block; margin-bottom:4px; }
+  .hint { color:var(--muted); font-size:12px; margin-top:3px; }
+  .sw { position:relative; width:38px; height:22px; flex:none; }
+  .sw input { opacity:0; width:0; height:0; }
+  .sw span { position:absolute; inset:0; background:#bbb; border-radius:22px; cursor:pointer; transition:.15s; }
+  .sw span::before { content:""; position:absolute; width:16px; height:16px; left:3px; top:3px;
+         background:#fff; border-radius:50%; transition:.15s; }
+  .sw input:checked + span { background:var(--accent); }
+  .sw input:checked + span::before { transform:translateX(16px); }
+  button { margin-top:10px; width:100%; padding:7px; font:inherit; font-weight:600; border:0; border-radius:6px;
+           background:var(--accent); color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35); cursor:pointer; }
+  button:hover { filter:brightness(1.06); }
+  button.secondary { margin-top:6px; padding:5px; font-weight:500; background:transparent; color:var(--fg);
+           text-shadow:none; border:1px solid var(--line); }
+  button.secondary:hover { border-color:tomato; color:tomato; filter:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; align-items:center; min-height:34px; padding:4px 5px;
+           border:1px solid var(--line); border-radius:6px; cursor:text;
+           max-height:96px; overflow-y:auto; }  /* con muchos dominios, el scroll va solo aquí dentro */
+  .chips:focus-within { border-color:tomato; }
+  .chip { display:inline-flex; align-items:center; gap:2px; padding:2px 3px 2px 9px; border-radius:14px;
+          background:linear-gradient(90deg, indianred, tomato); color:#fff; font-size:12.5px; font-weight:600;
+          text-shadow:0 1px 2px rgba(0,0,0,.35); max-width:100%; }
+  .chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chip button { all:unset; display:inline-grid; place-items:center; width:17px; height:17px; border-radius:50%;
+                 font-size:14px; line-height:1; cursor:pointer; text-shadow:none; }
+  .chip button:hover { background:rgba(0,0,0,.25); }
+  .chips input[type=text] { flex:1; min-width:110px; width:auto; border:0; padding:3px 4px; outline:none; background:transparent; }
+  .combo { display:flex; align-items:center; gap:10px; }
+  .combo select { min-width:70px; }
+  select.off { opacity:.45; }
+  .inj-head { padding:0 0 5px; border:0; }
+  .inj-file { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .inj-file #injFile { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; }
+  .inj-file #injFile.loaded { font-family:ui-monospace, Consolas, monospace; }
+  .muted { color:var(--muted); }
+  .inj-btns { display:flex; gap:8px; }
+  .inj-btns button { margin-top:6px; }
+  .inj-btns #injClear { width:auto; padding:5px 12px; }
+  .warn { margin-top:8px; padding:7px 9px; border-radius:6px; font-size:12px;
+          background:#fff3e0; color:#6d3b00; border:1px solid #ffcc80; }
+  @media (prefers-color-scheme: dark) { .warn { background:#3a2a14; color:#ffd8a8; border-color:#7a5020; } }
+  .warn button { margin-top:6px; padding:5px; font-size:12px; }
+  body.disabled .dep { opacity:.45; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Core Params</h1><span id="ver"></span>
+    <span id="status"></span>
+  </header>
+  <main>
+
+  <div class="row main">
+    <span>Extensión activa</span>
+    <label class="sw"><input type="checkbox" id="enabled"><span></span></label>
+  </div>
+
+  <div class="row dep">
+    <code>core_base</code>
+    <span class="combo"><select id="base"></select>
+      <label class="sw"><input type="checkbox" id="baseOn"><span></span></label></span>
+  </div>
+
+  <div class="row dep">
+    <code>core_lib_min</code>
+    <span class="combo"><select id="libmin"></select>
+      <label class="sw"><input type="checkbox" id="libminOn"><span></span></label></span>
+  </div>
+
+  <div class="row dep">
+    <code>core_debug</code>
+    <label class="sw"><input type="checkbox" id="debug"><span></span></label>
+  </div>
+
+  <div class="row dep">
+    <code>core_hl</code>
+    <label class="sw"><input type="checkbox" id="hl"><span></span></label>
+  </div>
+
+
+  <div class="block dep" id="injBlock">
+    <div class="row inj-head">
+      <span>Debug injection</span>
+      <label class="sw"><input type="checkbox" id="injectOn"><span></span></label>
+    </div>
+    <div class="inj-file">
+      <span id="injFile" class="muted">Ningún archivo cargado</span>
+      <select id="injectWhen">
+        <option value="start">Antes de cargar</option>
+        <option value="end">Después de cargar</option>
+      </select>
+    </div>
+    <div class="inj-btns">
+      <button id="injLoad" class="secondary">Cargar .js…</button>
+      <button id="injClear" class="secondary" title="Quitar el archivo">Quitar</button>
+    </div>
+    <input type="file" id="injInput" accept=".js,.mjs,text/javascript" hidden>
+    <div id="injWarn" class="warn" hidden></div>
+  </div>
+
+  <div class="block">
+    <label for="chipInput">No aplicar en estos dominios (blacklist)</label>
+    <div class="chips" id="chips">
+      <input type="text" id="chipInput" placeholder="añadir dominio…" autocomplete="off" spellcheck="false">
+    </div>
+    <button id="addBlack" class="secondary">Añadir este dominio a la blacklist</button>
+  </div>
+
+
+  <button id="reload">Recargar</button>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

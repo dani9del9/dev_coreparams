@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Core Params",
+  "version": "1.9.6",
+  "description": "Añade core_base, core_lib_min, core_debug y core_hl a la URL e inyecta un .js de debug en las páginas.",
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "activeTab",
+    "userScripts",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Core Params",
+    "default_popup": "options.html?popup=1",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
